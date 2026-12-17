@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saad Home - Welcome</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+  body{background:#0f0f0f;color:white;overflow-x:hidden}
+  header{text-align:center;padding:40px 20px}
+  header h1{font-size:42px;letter-spacing:2px}
+  header h1 span{color:#ffcc00}
+  header p{opacity:.7;margin-top:10px}
+  .search{margin:20px auto;max-width:400px}
+  .search input{width:100%;padding:14px 18px;border-radius:50px;border:none;outline:none;font-size:16px}
+  .menu{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:10px}
+  .menu button{background:#222;color:white;border:1px solid #444;padding:10px 18px;border-radius:50px;cursor:pointer;font-size:15px}
+  .menu button.active{background:#ffcc00;color:black;font-weight:bold}
+  .stage{max-width:900px;margin:20px auto;padding:0 15px}
+  .room{display:none;animation:zoomIn .6s ease}
+  .room.active{display:block}
+  .room img{width:100%;height:420px;object-fit:cover;border-radius:20px}
+  .room h2{margin:15px 0 5px;font-size:28px}
+  .room p{opacity:.8;line-height:1.6}
+  .gallery{display:flex;gap:10px;margin-top:12px;overflow-x:auto}
+  .gallery img{width:180px;height:120px;flex-shrink:0}
+  @keyframes zoomIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+  footer{text-align:center;padding:30px;opacity:.6}
+  @media(max-width:600px){.room img{height:280px}header h1{font-size:32px}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Welcome To <span>SAAD HOME</span> 🏠</h1>
+  <p>Ghar bulane ki jagah, link bhej diya. Khud hi ghoom lo 😎</p>
+  <div class="search">
+    <input id="searchBox" placeholder="Search karo... bedroom, kitchen, sehan...">
+  </div>
+</header>
+
+<div class="menu" id="menu">
+  <button class="active" onclick="showRoom('sehan',this)">🏠 Sehan</button>
+  <button onclick="showRoom('drawing',this)">🛋️ Drawing Room</button>
+  <button onclick="showRoom('bedroom',this)">🛏️ Bedroom</button>
+  <button onclick="showRoom('kitchen',this)">🍳 Kitchen</button>
+  <button onclick="showRoom('chhat',this)">🌇 Chhat</button>
+  <button onclick="showRoom('gym',this)">🥊 Gym Room</button>
+</div>
+
+<div class="stage">
+  <div class="room active" id="sehan">
+    <img src="sehan.jpg" alt="Sehan">
+    <h2>Sehan - Khula Khula</h2>
+    <p>Yahan sham ko chai peete hain. Poora ghar yahin se shuru hota hai.</p>
+  </div>
+  <div class="room" id="drawing">
+    <img src="drawing.jpg" alt="Drawing Room">
+    <h2>Drawing Room - Bethak</h2>
+    <p>Mehman aaye to yahin bethte hain. Charpai wala scene yahin hai.</p>
+  </div>
+  <div class="room" id="bedroom">
+    <img src="bedroom.jpg" alt="Bedroom">
+    <h2>Bedroom</h2>
+    <p>Aram wala kamra. AC on, duniya off.</p>
+  </div>
+  <div class="room" id="kitchen">
+    <img src="kitchen.jpg" alt="Kitchen">
+    <h2>Kitchen</h2>
+    <p>Yahan se hi saare mazedar khane aate hain.</p>
+  </div>
+  <div class="room" id="chhat">
+    <img src="chhat.jpg" alt="Chhat">
+    <h2>Chhat</h2>
+    <p>Upar se poora Risalpur nazar aata hai.</p>
+  </div>
+  <div class="room" id="gym">
+    <img src="gym.jpg" alt="Gym Room">
+    <h2>Gym / Boxing Room 🥊</h2>
+    <p>Punching bag wala kamra. Yahan Saad ki training hoti hai.</p>
+  </div>
+</div>
+
+<footer>Saad Home - Risalpur | Sirf doston ke liye ❤️</footer>
+
+<script>
+function showRoom(id,btn){
+  document.querySelectorAll('.room').forEach(r=>r.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  window.scrollTo({top:300,behavior:'smooth'});
+}
+document.getElementById('searchBox').addEventListener('input',function(){
+  let v=this.value.toLowerCase();
+  if(v.includes('bed')) showRoom('bedroom');
+  else if(v.includes('kitchen')||v.includes('kitch')) showRoom('kitchen');
+  else if(v.includes('sehan')||v.includes('sehn')) showRoom('sehan');
+  else if(v.includes('draw')||v.includes('bethak')) showRoom('drawing');
+  else if(v.includes('chhat')||v.includes('roof')) showRoom('chhat');
+  else if(v.includes('gym')||v.includes('box')||v.includes('punch')) showRoom('gym');
+});
+</script>
+</body>
+</html>
