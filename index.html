@@ -3,103 +3,109 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Saad Home - Welcome</title>
+<title>SAAD HOME 🏠</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
-  body{background:#0f0f0f;color:white;overflow-x:hidden}
-  header{text-align:center;padding:40px 20px}
-  header h1{font-size:42px;letter-spacing:2px}
-  header h1 span{color:#ffcc00}
-  header p{opacity:.7;margin-top:10px}
-  .search{margin:20px auto;max-width:400px}
-  .search input{width:100%;padding:14px 18px;border-radius:50px;border:none;outline:none;font-size:16px}
-  .menu{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:10px}
-  .menu button{background:#222;color:white;border:1px solid #444;padding:10px 18px;border-radius:50px;cursor:pointer;font-size:15px}
-  .menu button.active{background:#ffcc00;color:black;font-weight:bold}
-  .stage{max-width:900px;margin:20px auto;padding:0 15px}
-  .room{display:none;animation:zoomIn .6s ease}
-  .room.active{display:block}
-  .room img{width:100%;height:420px;object-fit:cover;border-radius:20px}
-  .room h2{margin:15px 0 5px;font-size:28px}
-  .room p{opacity:.8;line-height:1.6}
-  .gallery{display:flex;gap:10px;margin-top:12px;overflow-x:auto}
-  .gallery img{width:180px;height:120px;flex-shrink:0}
-  @keyframes zoomIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
-  footer{text-align:center;padding:30px;opacity:.6}
-  @media(max-width:600px){.room img{height:280px}header h1{font-size:32px}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+body{background:#111;color:white;overflow-x:hidden}
+header{text-align:center;padding:35px 15px}
+header h1{font-size:38px}
+header h1 span{color:#ffcc00}
+header p{opacity:.7;margin-top:8px}
+.menu{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px}
+.menu button{background:#222;color:white;border:1px solid #444;padding:10px 16px;border-radius:50px;cursor:pointer;font-size:14px}
+.menu button.active{background:#ffcc00;color:black;font-weight:bold}
+.stage{max-width:900px;margin:15px auto;padding:0 12px}
+.room{display:none;animation:zoom .6s ease}
+.room.active{display:block}
+.room img{width:100%;height:440px;object-fit:cover;border-radius:20px;box-shadow:0 15px 40px rgba(0,0,0,.5);cursor:pointer;transition:.4s}
+.room img:hover{transform:scale(1.02)}
+.room h2{margin:14px 0 5px;font-size:26px}
+.room p{opacity:.8;line-height:1.6}
+.controls{display:flex;gap:10px;margin-top:15px}
+.controls button{flex:1;padding:13px;border:none;border-radius:50px;font-weight:800;cursor:pointer;font-size:16px}
+.prev{background:#333;color:white}
+.next{background:#ffcc00;color:black}
+@keyframes zoom{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+footer{text-align:center;padding:30px;opacity:.6}
+@media(max-width:600px){.room img{height:300px}header h1{font-size:30px}}
 </style>
 </head>
 <body>
-
 <header>
-  <h1>Welcome To <span>SAAD HOME</span> 🏠</h1>
-  <p>Ghar bulane ki jagah, link bhej diya. Khud hi ghoom lo 😎</p>
-  <div class="search">
-    <input id="searchBox" placeholder="Search karo... bedroom, kitchen, sehan...">
-  </div>
+<h1>Welcome To <span>SAAD HOME</span> 🏠</h1>
+<p>Ghar bulane ki jagah, link bhej diya. Khud hi ghoom lo 😎</p>
 </header>
 
 <div class="menu" id="menu">
-  <button class="active" onclick="showRoom('sehan',this)">🏠 Sehan</button>
-  <button onclick="showRoom('drawing',this)">🛋️ Drawing Room</button>
-  <button onclick="showRoom('bedroom',this)">🛏️ Bedroom</button>
-  <button onclick="showRoom('kitchen',this)">🍳 Kitchen</button>
-  <button onclick="showRoom('chhat',this)">🌇 Chhat</button>
-  <button onclick="showRoom('gym',this)">🥊 Gym Room</button>
+<button class="active" onclick="show(0,this)">🏠 Sehan 1</button>
+<button onclick="show(1,this)">🏠 Sehan 2</button>
+<button onclick="show(2,this)">🛋️ Veranda 1</button>
+<button onclick="show(3,this)">🛋️ Veranda 2</button>
+<button onclick="show(4,this)">🍳 Kitchen 1</button>
+<button onclick="show(5,this)">🍳 Kitchen 2</button>
+<button onclick="show(6,this)">🛏️ Bedroom 1</button>
+<button onclick="show(7,this)">🛏️ Bedroom 2</button>
+<button onclick="show(8,this)">🚪 Andar</button>
+<button onclick="show(9,this)">🛋️ Drawing 1</button>
+<button onclick="show(10,this)">🛋️ Drawing 2</button>
+<button onclick="show(11,this)">🛋️ Drawing 3</button>
+<button onclick="show(12,this)">🛋️ Drawing 4</button>
+<button onclick="show(13,this)">🌇 Chhat 1</button>
+<button onclick="show(14,this)">🌇 Chhat 2</button>
+<button onclick="show(15,this)">🏠 Upar Kamra</button>
+<button onclick="show(16,this)">🥊 Boxing 1</button>
+<button onclick="show(17,this)">🏠 Last View</button>
+<button onclick="show(18,this)">🥊 Boxing 2</button>
+<button onclick="show(19,this)">🏠 Bahar Ghar</button>
+<button onclick="show(20,this)">🚶 Gali 1</button>
+<button onclick="show(21,this)">🚶 Gali 2</button>
 </div>
 
 <div class="stage">
-  <div class="room active" id="sehan">
-    <img src="sehan.jpg" alt="Sehan">
-    <h2>Sehan - Khula Khula</h2>
-    <p>Yahan sham ko chai peete hain. Poora ghar yahin se shuru hota hai.</p>
-  </div>
-  <div class="room" id="drawing">
-    <img src="drawing.jpg" alt="Drawing Room">
-    <h2>Drawing Room - Bethak</h2>
-    <p>Mehman aaye to yahin bethte hain. Charpai wala scene yahin hai.</p>
-  </div>
-  <div class="room" id="bedroom">
-    <img src="bedroom.jpg" alt="Bedroom">
-    <h2>Bedroom</h2>
-    <p>Aram wala kamra. AC on, duniya off.</p>
-  </div>
-  <div class="room" id="kitchen">
-    <img src="kitchen.jpg" alt="Kitchen">
-    <h2>Kitchen</h2>
-    <p>Yahan se hi saare mazedar khane aate hain.</p>
-  </div>
-  <div class="room" id="chhat">
-    <img src="chhat.jpg" alt="Chhat">
-    <h2>Chhat</h2>
-    <p>Upar se poora Risalpur nazar aata hai.</p>
-  </div>
-  <div class="room" id="gym">
-    <img src="gym.jpg" alt="Gym Room">
-    <h2>Gym / Boxing Room 🥊</h2>
-    <p>Punching bag wala kamra. Yahan Saad ki training hoti hai.</p>
-  </div>
+<div class="room active"><img src="pic1.jpg" onclick="this.requestFullscreen()"><h2>Sehan 1</h2><p>Yahan sham ko chai peete hain. Poora ghar yahin se shuru hota hai.</p></div>
+<div class="room"><img src="pic2.jpg" onclick="this.requestFullscreen()"><h2>Sehan 2</h2><p>Seedhiyon ke sath wala sehan.</p></div>
+<div class="room"><img src="pic3.jpg" onclick="this.requestFullscreen()"><h2>Veranda 1</h2><p>Charpai wala veranda, dhoop me bethne ka maza.</p></div>
+<div class="room"><img src="pic4.jpg" onclick="this.requestFullscreen()"><h2>Veranda 2</h2><p>Lamba veranda, poora ghar isi se jura hai.</p></div>
+<div class="room"><img src="pic5.jpg" onclick="this.requestFullscreen()"><h2>Kitchen 1</h2><p>Yahan se hi saare mazedar khane aate hain.</p></div>
+<div class="room"><img src="pic6.jpg" onclick="this.requestFullscreen()"><h2>Kitchen 2</h2><p>Kitchen ka dusra angle.</p></div>
+<div class="room"><img src="pic7.jpg" onclick="this.requestFullscreen()"><h2>Bedroom 1</h2><p>Aram wala kamra. AC on, duniya off.</p></div>
+<div class="room"><img src="pic8.jpg" onclick="this.requestFullscreen()"><h2>Bedroom 2</h2><p>Bedroom ka dusra angle.</p></div>
+<div class="room"><img src="pic9.jpg" onclick="this.requestFullscreen()"><h2>Andar Wala Kamra</h2><p>Darwaze se andar wala view.</p></div>
+<div class="room"><img src="pic10.jpg" onclick="this.requestFullscreen()"><h2>Drawing 1</h2><p>Sofa wala drawing room.</p></div>
+<div class="room"><img src="pic11.jpg" onclick="this.requestFullscreen()"><h2>Drawing 2</h2><p>Drawing ka dusra angle.</p></div>
+<div class="room"><img src="pic12.jpg" onclick="this.requestFullscreen()"><h2>Drawing 3</h2><p>Darwaze se andar wala view.</p></div>
+<div class="room"><img src="pic13.jpg" onclick="this.requestFullscreen()"><h2>Drawing 4</h2><p>Sofa aur table wala full view.</p></div>
+<div class="room"><img src="pic14.jpg" onclick="this.requestFullscreen()"><h2>Chhat 1 🌇</h2><p>Chhat pe dana sukh raha hai.</p></div>
+<div class="room"><img src="pic15.jpg" onclick="this.requestFullscreen()"><h2>Chhat 2 🌇</h2><p>Chhat ka dusra angle.</p></div>
+<div class="room"><img src="pic16.jpg" onclick="this.requestFullscreen()"><h2>Upar Wala Kamra</h2><p>Store wala kamra, chhat ke sath.</p></div>
+<div class="room"><img src="pic17.jpg" onclick="this.requestFullscreen()"><h2>Boxing Room 🥊</h2><p>Punching bag wala kamra, yahan training hoti hai.</p></div>
+<div class="room"><img src="pic18.jpg" onclick="this.requestFullscreen()"><h2>Last View</h2><p>Ghar ka andar wala akhri view.</p></div>
+<div class="room"><img src="pic19.jpg" onclick="this.requestFullscreen()"><h2>Boxing Room 2 🥊</h2><p>Boxing room ka dusra angle.</p></div>
+<div class="room"><img src="pic20.jpg" onclick="this.requestFullscreen()"><h2>Bahar Se Ghar</h2><p>Door se poora ghar aisa nazar aata hai.</p></div>
+<div class="room"><img src="pic21.jpg" onclick="this.requestFullscreen()"><h2>Gali 1</h2><p>Ghar ke sath wali gali.</p></div>
+<div class="room"><img src="pic22.jpg" onclick="this.requestFullscreen()"><h2>Gali 2</h2><p>Dusri taraf wali gali.</p></div>
+
+<div class="controls">
+<button class="prev" onclick="move(-1)">← Prev</button>
+<button class="next" onclick="move(1)">Next →</button>
+</div>
 </div>
 
-<footer>Saad Home - Risalpur | Sirf doston ke liye ❤️</footer>
+<footer>SAAD HOME - Sirf Doston Ke Liye ❤️</footer>
 
 <script>
-function showRoom(id,btn){
-  document.querySelectorAll('.room').forEach(r=>r.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-  window.scrollTo({top:300,behavior:'smooth'});
+let cur=0;
+let rooms=document.querySelectorAll('.room');
+let btns=document.querySelectorAll('.menu button');
+function show(n,btn){
+cur=n;
+rooms.forEach(r=>r.classList.remove('active'));
+rooms[cur].classList.add('active');
+btns.forEach(b=>b.classList.remove('active'));
+if(btn) btn.classList.add('active'); else btns[cur].classList.add('active');
+window.scrollTo({top:200,behavior:'smooth'});
 }
-document.getElementById('searchBox').addEventListener('input',function(){
-  let v=this.value.toLowerCase();
-  if(v.includes('bed')) showRoom('bedroom');
-  else if(v.includes('kitchen')||v.includes('kitch')) showRoom('kitchen');
-  else if(v.includes('sehan')||v.includes('sehn')) showRoom('sehan');
-  else if(v.includes('draw')||v.includes('bethak')) showRoom('drawing');
-  else if(v.includes('chhat')||v.includes('roof')) showRoom('chhat');
-  else if(v.includes('gym')||v.includes('box')||v.includes('punch')) showRoom('gym');
-});
+function move(n){ cur+=n; if(cur>=rooms.length) cur=0; if(cur<0) cur=rooms.length-1; show(cur); }
 </script>
 </body>
 </html>
