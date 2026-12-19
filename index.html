@@ -3,109 +3,102 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAAD HOME 🏠</title>
+<title>Pro Motion Demo</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
-body{background:#111;color:white;overflow-x:hidden}
-header{text-align:center;padding:35px 15px}
-header h1{font-size:38px}
-header h1 span{color:#ffcc00}
-header p{opacity:.7;margin-top:8px}
-.menu{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px}
-.menu button{background:#222;color:white;border:1px solid #444;padding:10px 16px;border-radius:50px;cursor:pointer;font-size:14px}
-.menu button.active{background:#ffcc00;color:black;font-weight:bold}
-.stage{max-width:900px;margin:15px auto;padding:0 12px}
-.room{display:none;animation:zoom .6s ease}
-.room.active{display:block}
-.room img{width:100%;height:440px;object-fit:cover;border-radius:20px;box-shadow:0 15px 40px rgba(0,0,0,.5);cursor:pointer;transition:.4s}
-.room img:hover{transform:scale(1.02)}
-.room h2{margin:14px 0 5px;font-size:26px}
-.room p{opacity:.8;line-height:1.6}
-.controls{display:flex;gap:10px;margin-top:15px}
-.controls button{flex:1;padding:13px;border:none;border-radius:50px;font-weight:800;cursor:pointer;font-size:16px}
-.prev{background:#333;color:white}
-.next{background:#ffcc00;color:black}
-@keyframes zoom{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
-footer{text-align:center;padding:30px;opacity:.6}
-@media(max-width:600px){.room img{height:300px}header h1{font-size:30px}}
+  :root{ --bg:#f4f4f5; --card:#fff; --text:#111; --accent:#7c3aed; }
+  body.dark{ --bg:#111; --card:#1f1f1f; --text:#fff; }
+  *{ box-sizing:border-box; transition:all .3s ease; }
+  body{ margin:0; background:var(--bg); color:var(--text); font-family:sans-serif; overscroll-behavior-y:auto; }
+  #progress{ position:fixed; top:0; left:0; height:4px; background:var(--accent); width:0%; z-index:100; }
+  .toolbar{ position:sticky; top:0; background:var(--card); padding:12px 16px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 2px 10px rgba(0,0,0,.1); z-index:99; }
+  button{ background:var(--accent); color:white; border:none; padding:10px 16px; border-radius:10px; cursor:pointer; }
+  button:active{ transform:scale(.94); }
+  .wrap{ padding:16px; max-width:600px; margin:auto; }
+  .card{ background:var(--card); padding:16px; border-radius:16px; margin:14px 0; box-shadow:0 4px 14px rgba(0,0,0,.06); position:relative; overflow:hidden; }
+  input{ width:100%; padding:12px; border:2px solid #ddd; border-radius:12px; outline:none; background:var(--card); color:var(--text); }
+  input:focus{ border-color:var(--accent); transform:scale(1.01); box-shadow:0 0 0 4px rgba(124,58,237,.15); }
+  .skeleton{ height:18px; background:#ddd; border-radius:8px; animation:pulse 1.2s infinite; margin:8px 0; }
+  @keyframes pulse{ 0%{opacity:.5} 50%{opacity:1} 100%{opacity:.5} }
+  .swipe{ touch-action:pan-y; user-select:none; }
+  .swipe.del{ transform:translateX(-80px); background:#fee2e2; }
+  .stack{ display:flex; }
+  .stack div{ width:40px; height:40px; border-radius:50%; background:var(--accent); color:white; display:flex; align-items:center; justify-content:center; margin-left:-10px; border:2px solid var(--card); }
+  #holdBtn{ background:#ef4444; }
+  #holdBtn.holding{ background:#991b1b; transform:scale(.98); }
+  .empty{ text-align:center; padding:30px; animation:fadeUp .6s ease; }
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)} }
+  .spacer{ height:800px; }
 </style>
 </head>
 <body>
-<header>
-<h1>Welcome To <span>SAAD HOME</span> 🏠</h1>
-<p>Ghar bulane ki jagah, link bhej diya. Khud hi ghoom lo 😎</p>
-</header>
-
-<div class="menu" id="menu">
-<button class="active" onclick="show(0,this)">🏠 Sehan 1</button>
-<button onclick="show(1,this)">🏠 Sehan 2</button>
-<button onclick="show(2,this)">🛋️ Veranda 1</button>
-<button onclick="show(3,this)">🛋️ Veranda 2</button>
-<button onclick="show(4,this)">🍳 Kitchen 1</button>
-<button onclick="show(5,this)">🍳 Kitchen 2</button>
-<button onclick="show(6,this)">🛏️ Bedroom 1</button>
-<button onclick="show(7,this)">🛏️ Bedroom 2</button>
-<button onclick="show(8,this)">🚪 Andar</button>
-<button onclick="show(9,this)">🛋️ Drawing 1</button>
-<button onclick="show(10,this)">🛋️ Drawing 2</button>
-<button onclick="show(11,this)">🛋️ Drawing 3</button>
-<button onclick="show(12,this)">🛋️ Drawing 4</button>
-<button onclick="show(13,this)">🌇 Chhat 1</button>
-<button onclick="show(14,this)">🌇 Chhat 2</button>
-<button onclick="show(15,this)">🏠 Upar Kamra</button>
-<button onclick="show(16,this)">🥊 Boxing 1</button>
-<button onclick="show(17,this)">🏠 Last View</button>
-<button onclick="show(18,this)">🥊 Boxing 2</button>
-<button onclick="show(19,this)">🏠 Bahar Ghar</button>
-<button onclick="show(20,this)">🚶 Gali 1</button>
-<button onclick="show(21,this)">🚶 Gali 2</button>
+<div id="progress"></div>
+<div class="toolbar">
+  <b>✨ Motion Demo</b>
+  <button onclick="document.body.classList.toggle('dark')">🌗 Theme</button>
 </div>
 
-<div class="stage">
-<div class="room active"><img src="pic1.jpg" onclick="this.requestFullscreen()"><h2>Sehan 1</h2><p>Yahan sham ko chai peete hain. Poora ghar yahin se shuru hota hai.</p></div>
-<div class="room"><img src="pic2.jpg" onclick="this.requestFullscreen()"><h2>Sehan 2</h2><p>Seedhiyon ke sath wala sehan.</p></div>
-<div class="room"><img src="pic3.jpg" onclick="this.requestFullscreen()"><h2>Veranda 1</h2><p>Charpai wala veranda, dhoop me bethne ka maza.</p></div>
-<div class="room"><img src="pic4.jpg" onclick="this.requestFullscreen()"><h2>Veranda 2</h2><p>Lamba veranda, poora ghar isi se jura hai.</p></div>
-<div class="room"><img src="pic5.jpg" onclick="this.requestFullscreen()"><h2>Kitchen 1</h2><p>Yahan se hi saare mazedar khane aate hain.</p></div>
-<div class="room"><img src="pic6.jpg" onclick="this.requestFullscreen()"><h2>Kitchen 2</h2><p>Kitchen ka dusra angle.</p></div>
-<div class="room"><img src="pic7.jpg" onclick="this.requestFullscreen()"><h2>Bedroom 1</h2><p>Aram wala kamra. AC on, duniya off.</p></div>
-<div class="room"><img src="pic8.jpg" onclick="this.requestFullscreen()"><h2>Bedroom 2</h2><p>Bedroom ka dusra angle.</p></div>
-<div class="room"><img src="pic9.jpg" onclick="this.requestFullscreen()"><h2>Andar Wala Kamra</h2><p>Darwaze se andar wala view.</p></div>
-<div class="room"><img src="pic10.jpg" onclick="this.requestFullscreen()"><h2>Drawing 1</h2><p>Sofa wala drawing room.</p></div>
-<div class="room"><img src="pic11.jpg" onclick="this.requestFullscreen()"><h2>Drawing 2</h2><p>Drawing ka dusra angle.</p></div>
-<div class="room"><img src="pic12.jpg" onclick="this.requestFullscreen()"><h2>Drawing 3</h2><p>Darwaze se andar wala view.</p></div>
-<div class="room"><img src="pic13.jpg" onclick="this.requestFullscreen()"><h2>Drawing 4</h2><p>Sofa aur table wala full view.</p></div>
-<div class="room"><img src="pic14.jpg" onclick="this.requestFullscreen()"><h2>Chhat 1 🌇</h2><p>Chhat pe dana sukh raha hai.</p></div>
-<div class="room"><img src="pic15.jpg" onclick="this.requestFullscreen()"><h2>Chhat 2 🌇</h2><p>Chhat ka dusra angle.</p></div>
-<div class="room"><img src="pic16.jpg" onclick="this.requestFullscreen()"><h2>Upar Wala Kamra</h2><p>Store wala kamra, chhat ke sath.</p></div>
-<div class="room"><img src="pic17.jpg" onclick="this.requestFullscreen()"><h2>Boxing Room 🥊</h2><p>Punching bag wala kamra, yahan training hoti hai.</p></div>
-<div class="room"><img src="pic18.jpg" onclick="this.requestFullscreen()"><h2>Last View</h2><p>Ghar ka andar wala akhri view.</p></div>
-<div class="room"><img src="pic19.jpg" onclick="this.requestFullscreen()"><h2>Boxing Room 2 🥊</h2><p>Boxing room ka dusra angle.</p></div>
-<div class="room"><img src="pic20.jpg" onclick="this.requestFullscreen()"><h2>Bahar Se Ghar</h2><p>Door se poora ghar aisa nazar aata hai.</p></div>
-<div class="room"><img src="pic21.jpg" onclick="this.requestFullscreen()"><h2>Gali 1</h2><p>Ghar ke sath wali gali.</p></div>
-<div class="room"><img src="pic22.jpg" onclick="this.requestFullscreen()"><h2>Gali 2</h2><p>Dusri taraf wali gali.</p></div>
+<div class="wrap">
+  <h2>1. Theme + 2. Progress 👆</h2>
+  <p>Scroll karo, upar purple line chalegi.</p>
 
-<div class="controls">
-<button class="prev" onclick="move(-1)">← Prev</button>
-<button class="next" onclick="move(1)">Next →</button>
-</div>
-</div>
+  <div class="card">
+    <h3>3. Skeleton Loading</h3>
+    <div id="skel"><div class="skeleton"></div><div class="skeleton" style="width:70%"></div></div>
+    <p id="loaded" style="display:none">✅ Data load ho gaya! Yehi skeleton ka kaam hai.</p>
+    <button onclick="loadData()">Load Data</button>
+  </div>
 
-<footer>SAAD HOME - Sirf Doston Ke Liye ❤️</footer>
+  <div class="card">
+    <h3>4. Input Feedback</h3>
+    <input placeholder="Yahan click karke likho...">
+  </div>
+
+  <div class="card swipe" id="swipeCard">
+    <h3>6. Swipe Action</h3>
+    <p>Is card ko left swipe karo (mobile pe) ya button dabao</p>
+    <button onclick="document.getElementById('swipeCard').classList.toggle('del')">Swipe Try Karo</button>
+  </div>
+
+  <div class="card">
+    <h3>7. Hold To Confirm</h3>
+    <p>Button ko 1.5 sec dabaye rakho, tabhi delete hoga.</p>
+    <button id="holdBtn">HOLD TO DELETE</button>
+    <p id="holdMsg"></p>
+  </div>
+
+  <div class="card">
+    <h3>9. Practical Feedback + 10. Stacking</h3>
+    <button onclick="addStack(); this.style.transform='scale(.9)'; setTimeout(()=>this.style.transform='scale(1)',150)">+ Select Karo</button>
+    <div class="stack" id="stackBox" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card">
+    <h3>11. Empty State</h3>
+    <button onclick="showEmpty()">List Khali Karo</button>
+    <div id="emptyBox"><p>📦 3 items hain yahan</p></div>
+  </div>
+
+  <div class="spacer"><p>5. Elastic Overscroll ke liye neeche tak scroll karo aur aur kheecho...<br><br>8. Floating Toolbar upar chipki hui hai dekho 👆</p></div>
+</div>
 
 <script>
-let cur=0;
-let rooms=document.querySelectorAll('.room');
-let btns=document.querySelectorAll('.menu button');
-function show(n,btn){
-cur=n;
-rooms.forEach(r=>r.classList.remove('active'));
-rooms[cur].classList.add('active');
-btns.forEach(b=>b.classList.remove('active'));
-if(btn) btn.classList.add('active'); else btns[cur].classList.add('active');
-window.scrollTo({top:200,behavior:'smooth'});
-}
-function move(n){ cur+=n; if(cur>=rooms.length) cur=0; if(cur<0) cur=rooms.length-1; show(cur); }
+  window.onscroll = () => {
+    let h = document.documentElement.scrollHeight - window.innerHeight;
+    document.getElementById('progress').style.width = (window.scrollY / h * 100) + '%';
+  };
+  function loadData(){ document.getElementById('skel').style.display='none'; document.getElementById('loaded').style.display='block'; }
+  let count=0;
+  function addStack(){ count++; let d=document.createElement('div'); d.innerText=count; document.getElementById('stackBox').appendChild(d); }
+  function showEmpty(){ document.getElementById('emptyBox').innerHTML='<div class="empty">🫥<h3>Kuch nahi hai!</h3><p>Yahan abhi koi item nahi hai.</p></div>'; }
+  let timer;
+  let btn=document.getElementById('holdBtn');
+  btn.addEventListener('mousedown',()=>{ btn.classList.add('holding'); timer=setTimeout(()=>{ document.getElementById('holdMsg').innerText='✅ Confirm ho gaya! Delete ho gaya.'; btn.classList.remove('holding'); },1500); });
+  btn.addEventListener('mouseup',()=>{ clearTimeout(timer); btn.classList.remove('holding'); });
+  // Touch swipe simple
+  let startX=0;
+  let card=document.getElementById('swipeCard');
+  card.addEventListener('touchstart',e=> startX=e.touches[0].clientX);
+  card.addEventListener('touchend',e=>{ if(startX - e.changedTouches[0].clientX > 50) card.classList.add('del'); });
 </script>
 </body>
 </html>
